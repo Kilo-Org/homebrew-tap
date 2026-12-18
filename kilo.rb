@@ -5,14 +5,14 @@
 class Kilo < Formula
   desc "The AI coding agent built for the terminal."
   homepage "https://kilo.ai"
-  version "7.9.0"
+  version "7.10.0"
 
   depends_on "ripgrep"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-darwin-x64.zip"
-      sha256 "d5687f9bbc69eb7429be7ecaf078391ac8b6caa36001c43ef2deb15a3824119f"
+      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-darwin-x64.zip"
+      sha256 "b83fe311f4b06b3d5f80dcd86b491615ffb393ecb10093fba16db14ee3b6cb0e"
 
       def install
         libexec.install "kilo", "kilo-sandbox-mutation-worker.js", "tree-sitter"
@@ -20,8 +20,8 @@ class Kilo < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-darwin-arm64.zip"
-      sha256 "e16decdfc47d59c63b3f2dc4326db8a46a0db9be42dd7be126a3a1f908049d16"
+      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-darwin-arm64.zip"
+      sha256 "05700860763bcea87354fb2cf37360bc02860d2d5a6cd31f27a20b45f380b8cb"
 
       def install
         libexec.install "kilo", "kilo-sandbox-mutation-worker.js", "tree-sitter"
@@ -32,16 +32,16 @@ class Kilo < Formula
 
   on_linux do
     if Hardware::CPU.intel? and Hardware::CPU.is_64_bit?
-      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-linux-x64.tar.gz"
-      sha256 "eccc34f8d4cfbbc84390cd365f500b85e6de35c9d8b7064d97dec44af1279ff8"
+      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-linux-x64.tar.gz"
+      sha256 "914166e6a3dd6b421a239483e3dd5dac56b027cd6c59d5de3982a5ee79113c6a"
       def install
         libexec.install "kilo", "bwrap", "kilo-sandbox-mutation-worker.js", "tree-sitter", "licenses"
         (bin/"kilo").write_env_script libexec/"kilo", KILO_TREE_SITTER_WASM_DIR: libexec/"tree-sitter"
       end
     end
     if Hardware::CPU.arm? and Hardware::CPU.is_64_bit?
-      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-linux-arm64.tar.gz"
-      sha256 "6a3d20acaf71092131201ecc3e7644f7f93394e2c2c280e39172816a241b5d0e"
+      url "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-linux-arm64.tar.gz"
+      sha256 "4a5c5fe9900e0a863db046b84365fa70cbaff4dce7876a31f67098dc179477f4"
       def install
         libexec.install "kilo", "bwrap", "kilo-sandbox-mutation-worker.js", "tree-sitter", "licenses"
         (bin/"kilo").write_env_script libexec/"kilo", KILO_TREE_SITTER_WASM_DIR: libexec/"tree-sitter"
